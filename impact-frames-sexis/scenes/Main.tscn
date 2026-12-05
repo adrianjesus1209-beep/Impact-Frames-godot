@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.03, 0.08, 0.20, 1)
+sky_horizon_color = Color(0.16, 0.34, 0.54, 1)
+ground_bottom_color = Color(0.02, 0.03, 0.06, 1)
+ground_horizon_color = Color(0.10, 0.20, 0.34, 1)
+sun_angle_max = 22.0
+sun_curve = 0.12
+
+[sub_resource type="Sky" id="Sky_env"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 2
+sky = SubResource("Sky_env")
+ambient_light_source = 3
+ambient_light_color = Color(0.24, 0.40, 0.60, 1)
+ambient_light_energy = 0.48
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.42
+glow_bloom = 0.10
+glow_hdr_threshold = 0.95
+fog_enabled = true
+fog_light_color = Color(0.14, 0.30, 0.48, 1)
+fog_density = 0.000085
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766044, -0.454519, 0.454519, 0, 0.707107, 0.707107, -0.642788, -0.541675, 0.541675, 0, 400, 0)
+light_color = Color(0.95, 0.92, 0.88, 1)
+light_energy = 1.15
+shadow_enabled = false
+directional_shadow_mode = 0
+directional_shadow_max_distance = 450.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_world")
